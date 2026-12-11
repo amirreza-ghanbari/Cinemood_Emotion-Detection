@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#061b2a">
+  <title>Cinemood | تشخیص احساسات</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-mode="home">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+
+  <!-- ===== دکمه منوی همبرگری (سمت راست) ===== -->
+  <div class="top-controls">
+    <button class="language-toggle" id="languageToggle" type="button" lang="en" aria-label="Switch language to English">EN</button>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="sidebar">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+  </div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- ===== ساید بار (با کلیک روی همبرگر باز می‌شود) ===== -->
+  <aside class="sidebar" id="sidebar" aria-hidden="true">
+    <div class="side-brand"><span class="side-logo" aria-hidden="true">C<span>.</span></span><strong>Cinemood</strong></div>
+    <p class="side-caption">منو</p>
+
+    <div class="model-menu" id="modelMenu">
+      <button class="model-trigger" id="modelTrigger" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="trigger-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" stroke="currentColor" stroke-width="1.6"/></svg>
+        </span>
+        <span class="trigger-text">انتخاب مدل</span>
+        <span class="trigger-arrow" aria-hidden="true">‹</span>
+      </button>
+
+      <div class="model-flyout" role="menu">
+        <button class="flyout-item active" type="button" role="menuitem" data-mode="face">
+          <span class="flyout-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M8.5 14.2c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <span>مدل تشخیص حال از روی چهره</span>
+        </button>
+        <button class="flyout-item" type="button" role="menuitem" data-mode="voice">
+          <span class="flyout-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 12v0M7.5 8.5v7M11 5v14M14.5 8v8M18 10.5v3M21 12v0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <span>مدل تشخیص حال از صدا</span>
+        </button>
+        <button class="flyout-item" type="button" role="menuitem" data-mode="webcam">
+          <span class="flyout-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6.5" width="12.5" height="11" rx="2.2" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 10.5 21 7.8v8.4l-5.5-2.7" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </span>
+          <span>مدل تشخیص حال از روی چهره با وبکم</span>
+        </button>
+      </div>
+    </div>
+    <button class="model-trigger home-btn" id="homeButton" type="button">
+      <span class="trigger-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 11.2 12 4.5l8 6.7M6 9.8V19a1 1 0 0 0 1 1h3.2v-5h3.6v5H17a1 1 0 0 0 1-1V9.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="trigger-text">بازگشت به صفحه اصلی</span>
+    </button>
+  </aside>
+
+  <main class="page-shell">
+    <header class="top">
+      <div class="brand-mark" aria-hidden="true">C<span>.</span></div>
+      <p class="eyebrow" data-i18n="eyebrow">سامانه هوشمند تحلیل احساسات</p>
+      <h1><span data-i18n="titlePre">به مدل تشخیص احساسات</span> <span class="brand-name">Cinemood</span> <span data-i18n="titlePost">خوش آمدید</span></h1>
+      <p class="subtitle" data-i18n="subtitle">برای شروع، از منوی سمت راست یکی از مدل‌ها را انتخاب کنید.</p>
+    </header>
+
+    <section class="workspace">
+      <div class="upload-panel">
+        <div class="panel-heading">
+          <span class="step">01</span>
+          <div><h2 data-i18n="panelTitle">تصویر خود را انتخاب کنید</h2><p data-i18n="panelHint">فرمت‌های JPG، PNG و WEBP</p></div>
+        </div>
+        <label class="drop-zone" id="dropZone" for="imageInput">
+          <span class="upload-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <strong data-i18n="dropTitle">برای انتخاب عکس کلیک کنید</strong>
+          <span class="drop-hint" data-i18n="dropHint">یا تصویر را اینجا رها کنید</span>
+          <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp">
+        </label>
+        <div class="file-info" id="fileInfo" hidden><span class="file-dot"></span><span id="fileName"></span></div>
+        <button class="neon-button" id="uploadButton" type="button">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="uploadBtn">آپلود عکس</span>
+        </button>
+        <p class="privacy-note"><span>✦</span> <span data-i18n="privacy">تصویر برای تحلیل به سرور محلی مدل ارسال می‌شود.</span></p>
+      </div>
+
+      <div class="status-panel" id="statusPanel">
+        <div class="idle-state" id="idleState">
+          <div class="orbit"><div class="orbit-core">C</div><i></i><b></b></div>
+          <p class="status-kicker">آماده‌ی تحلیل</p>
+          <h2 data-i18n="idleTitle">منتظر تصویر شما هستیم</h2>
+          <p data-i18n="idleText">پس از انتخاب عکس، تحلیل احساسات در این بخش نمایش داده می‌شود.</p>
+        </div>
+
+        <div class="loading-state" id="loadingState" hidden>
+          <p class="loading-title" data-i18n="loadingTitle">در حال تشخیص حال از روی عکس</p>
+          <div class="pixel-loader" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="pixel-track"><div class="pixel-fill" id="pixelFill"></div></div>
+            <div class="loading-meta"><span class="loading-word">LOADING...</span><span id="progressValue">0%</span></div>
+          </div>
+          <p class="loading-caption" id="loadingCaption">در حال آماده‌سازی تصویر برای مدل...</p>
+        </div>
+
+        <div class="voice-loading-state" id="voiceLoadingState" hidden>
+          <p class="loading-title" data-i18n="loadingTitle">در حال تشخیص حال از روی صدا</p>
+          <div class="wave-loader" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <canvas id="waveCanvas"></canvas>
+          </div>
+          <div class="wave-percent" id="waveValue">0%</div>
+          <p class="loading-caption" id="waveCaption">در حال آماده‌سازی صدا برای مدل...</p>
+        </div>
+        <div class="error-state" id="errorState" hidden>
+          <div class="error-symbol">!</div><h2>تحلیل انجام نشد</h2><p id="errorText"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== بخش وبکم ===== -->
+    <section class="webcam-section" id="webcamSection">
+      <h2 class="webcam-title">تشخیص حال از روی چهره با وبکم</h2>
+      <div class="webcam-layout">
+        <!-- ستون راست: کادر وبکم + دکمه -->
+        <div class="webcam-left">
+          <div class="webcam-frame" id="webcamFrame">
+            <video id="webcamVideo" autoplay playsinline muted></video>
+            <div class="webcam-placeholder" id="webcamPlaceholder">
+              <span>تصویر وبکم اینجا نمایش داده می‌شود</span>
+            </div>
+          </div>
+          <button class="neon-button webcam-button" id="webcamButton" type="button">
+            <span id="webcamButtonText">تشخیص حال</span>
+          </button>
+          <p class="webcam-error" id="webcamError" hidden></p>
+        </div>
+        <!-- ستون چپ: کادر حال لحظه‌ای -->
+        <div class="webcam-result" id="webcamResult">
+          <div class="card-label">حال لحظه‌ای شما</div>
+          <span class="webcam-icon" id="webcamIcon">✦</span>
+          <h3 id="webcamMood">—</h3>
+          <strong id="webcamPercent"></strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="results" id="results" hidden>
+      <div class="results-header"><div><p class="eyebrow">02 / نتیجه‌ی تحلیل</p><h2>گزارش احساسات</h2></div><span class="live-pill"><i></i> تحلیل کامل شد</span></div>
+      <div class="result-grid">
+        <div class="photo-card">
+          <div class="card-label" data-i18n="sentLabel">تصویر ارسال‌شده</div>
+          <img id="previewImage" alt="تصویر بارگذاری‌شده">
+          <audio id="previewAudio" controls hidden></audio>
+          <p id="faceMessage" class="face-message" hidden></p>
+        </div>
+        <div class="emotion-card">
+          <div class="card-label">احساس غالب</div>
+          <div class="primary-emotion"><span class="mood-icon" id="moodIcon">✦</span><div><h3 id="mainMood">—</h3><p>بیشترین امتیاز مدل</p></div><strong id="mainPercent">—%</strong></div>
+          <div class="divider"></div>
+          <div class="card-label all-label">احتمال سایر احساسات</div>
+          <div id="emotionList" class="emotion-list"></div>
+          <p class="disclaimer">این خروجی تخمین مدل است و لزوماً بیانگر احساس واقعی فرد نیست.</p>
+        </div>
+      </div>
+      <button class="secondary-button" id="resetButton" type="button"><span data-i18n="resetBtn">تحلیل عکس دیگری</span> <span>↻</span></button>
+    </section>
+    <footer><span class="footer-line"></span><p>Cinemood <span>•</span> Emotion Recognition Interface</p><span class="footer-line"></span></footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
